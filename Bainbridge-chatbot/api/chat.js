@@ -37,8 +37,13 @@ Guide inquiries toward scheduling consultations for pricing discussions.`;
             return res.status(200).json({ response: data.choices[0].message.content });
         }
     } catch (error) {
-        console.error('Error:', error);
-        return res.status(500).json({ error: 'An error occurred' });
-    }
+    console.error('OpenAI API Error:', error);
+    console.error('Full error details:', error.response?.data || error.message);
+    return res.status(500).json({
+        error: 'An error occurred processing your request',
+        details: error.response?.data || error.message  // This will help us see the exact error
+    });
+}
 
 }
+
